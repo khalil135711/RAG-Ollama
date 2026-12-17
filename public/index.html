@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lokales RAG</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo">◈</span>
+          <div>
+            <h1>Lokales RAG</h1>
+            <p>Ollama · komplett offline</p>
+          </div>
+        </div>
+
+        <div id="status" class="status"><span class="dot"></span><span>Verbinde …</span></div>
+
+        <label class="field">
+          Chat-Modell
+          <select id="model"></select>
+        </label>
+
+        <div id="drop" class="drop" tabindex="0">
+          <input id="file" type="file" multiple hidden
+                 accept=".pdf,.md,.markdown,.txt,.csv,.docx,.pptx,.xlsx,.xls" />
+          <div class="drop-icon">⬆</div>
+          <strong>Dateien hierher ziehen</strong>
+          <span>oder klicken zum Auswählen</span>
+          <small>PDF · MD · TXT · CSV · DOCX · PPTX · XLSX</small>
+        </div>
+        <div id="upmsg" class="upmsg"></div>
+
+        <h2 class="section">Dokumente <span id="count" class="badge">0</span></h2>
+        <ul id="docs" class="docs"></ul>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-head">
+          <h2>Frag deine Dokumente</h2>
+          <button id="clear" class="ghost" type="button">Verlauf leeren</button>
+        </header>
+
+        <div id="messages" class="messages">
+          <div class="empty" id="empty">
+            <div class="empty-icon">◈</div>
+            <h3>Willkommen</h3>
+            <p>Lade links Dokumente hoch und stelle danach Fragen dazu. Alles läuft lokal auf deinem Rechner.</p>
+          </div>
+        </div>
+
+        <form id="form" class="composer">
+          <textarea id="q" rows="1" placeholder="Stelle eine Frage zu deinen Dokumenten …"></textarea>
+          <button id="send" type="submit">Senden</button>
+        </form>
+      </main>
+    </div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
